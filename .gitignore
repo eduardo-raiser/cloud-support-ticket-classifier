@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Generated artifacts (reproduce with `make data train`)
+artifacts/
+logs/
+data/raw/
+data/drift_batch.jsonl
+
+# The 20-row sample is committed on purpose
+!data/sample_tickets.jsonl
+
+.env
+.DS_Store

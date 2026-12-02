@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+artifacts
+logs
+data/raw
+data/drift_batch.jsonl
+tests
+docs

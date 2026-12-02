@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-support-ticket-classifier"
+version = "0.1.0"
+description = "Cloud support ticket severity/product-area classifier: TF-IDF baseline vs DistilBERT, FastAPI serving, drift monitoring."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Eduardo Godinez" }]
+dependencies = [
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "joblib>=1.4",
+    "pydantic>=2.7",
+    "fastapi>=0.165.0",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+# Heavy deep-learning stack. Needed for the DistilBERT backend and its tests.
+ml = [
+    "torch>=2.3",
+    "transformers>=4.44",
+]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["artifacts", "logs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Long string literals are the content of the synthetic-data templates.
+"data/generate_synthetic_data.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "data"]
